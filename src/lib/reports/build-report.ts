@@ -47,5 +47,6 @@ export function buildReportModel(
     factHighlights: consultation?.factHighlights ?? [],
     relatedClauses: consultation?.relatedClauses ?? [],
     regulationUpdates: detail.assessment.regulationUpdates ?? [],
+    complianceAssessment: detail.assessment.complianceAssessment ?? null,
   };
 }

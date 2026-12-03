@@ -29,6 +29,13 @@
       "when": 1792498235231,
       "tag": "0003_melted_dreadnoughts",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796299605592,
+      "tag": "0004_daffy_sandman",
+      "breakpoints": true
     }
   ]
 }

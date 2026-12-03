@@ -9,6 +9,7 @@ import {
   Text,
   View,
 } from "@react-pdf/renderer";
+import { JUDGEMENT_STATE_LABEL, DETERMINATION_SOURCE_LABEL } from "@/lib/compliance/types";
 
 Font.register({
   family: "NotoSansJP",
@@ -238,6 +239,96 @@ export function RiskReportPdf({ model }: { model: ReportModel }) {
             ))}
           </View>
         ) : null}
+
+        <View style={styles.section}>
+          <Text style={styles.heading}>法令・規制判定（独立評価）</Text>
+          {model.complianceAssessment ? (
+            <View>
+              {model.complianceAssessment.independentWarnings.length > 0 ? (
+                <View style={styles.card}>
+                  <Text style={styles.heading}>総合スコアに関わらず確認が必要な警告</Text>
+                  {model.complianceAssessment.independentWarnings.map((warning) => (
+                    <Text key={warning}>・{warning}</Text>
+                  ))}
+                </View>
+              ) : null}
+              {model.complianceAssessment.degraded ? (
+                <View style={styles.card}>
+                  <Text>
+                    判定品質の注意:{" "}
+                    {model.complianceAssessment.degradedReason ??
+                      "AI/外部APIの判定がフォールバック状態です。低リスク判定とはみなさないでください。"}
+                  </Text>
+                </View>
+              ) : null}
+              {model.complianceAssessment.legalDeterminations.map((item) => (
+                <View style={styles.card} key={item.key}>
+                  <View style={styles.row}>
+                    <Text>{item.label}</Text>
+                    <Text>
+                      {JUDGEMENT_STATE_LABEL[item.state]}（{DETERMINATION_SOURCE_LABEL[item.source]}）
+                    </Text>
+                  </View>
+                  <Text>{item.basis}</Text>
+                  <Text style={styles.small}>
+                    基準日: {item.referenceDate} / 確認日時:{" "}
+                    {new Date(item.confirmedAt).toLocaleString("ja-JP")}
+                  </Text>
+                  {item.officialRef ? (
+                    <Link src={item.officialRef.url} style={styles.small}>
+                      {item.officialRef.label}
+                    </Link>
+                  ) : null}
+                </View>
+              ))}
+              {model.complianceAssessment.classification.map((candidate) => (
+                <View style={styles.card} key={`${candidate.itemNumber}-${candidate.categoryLabel}`}>
+                  <Text>
+                    {candidate.itemNumber} {candidate.categoryLabel}（
+                    {JUDGEMENT_STATE_LABEL[candidate.state]}）
+                  </Text>
+                  <Text>{candidate.lawName}</Text>
+                  <Text>{candidate.condition}</Text>
+                  {candidate.missingSpecs.length > 0 ? (
+                    <Text>不足している仕様: {candidate.missingSpecs.join("、")}</Text>
+                  ) : null}
+                  <Text style={styles.small}>基準日: {candidate.referenceDate}</Text>
+                </View>
+              ))}
+              {model.complianceAssessment.catchAll ? (
+                <View style={styles.card}>
+                  <Text style={styles.heading}>キャッチオール規制・許可制度</Text>
+                  <Text>
+                    客観要件:{" "}
+                    {JUDGEMENT_STATE_LABEL[model.complianceAssessment.catchAll.objectiveRequirement]}
+                  </Text>
+                  <Text>
+                    インフォーム要件:{" "}
+                    {JUDGEMENT_STATE_LABEL[model.complianceAssessment.catchAll.informRequirement]}
+                  </Text>
+                  <Text>
+                    外国ユーザーリスト:{" "}
+                    {JUDGEMENT_STATE_LABEL[model.complianceAssessment.catchAll.foreignUserList]}
+                  </Text>
+                  <Text>{model.complianceAssessment.catchAll.rationale}</Text>
+                  <Text>許可の案内: {model.complianceAssessment.catchAll.licenseGuidance}</Text>
+                </View>
+              ) : null}
+              {model.complianceAssessment.missingInfo.length > 0 ? (
+                <View style={styles.card}>
+                  <Text style={styles.heading}>不足情報（追加確認が必要）</Text>
+                  {model.complianceAssessment.missingInfo.map((info) => (
+                    <Text key={info.key}>
+                      ・{info.label}: {info.prompt}
+                    </Text>
+                  ))}
+                </View>
+              ) : null}
+            </View>
+          ) : (
+            <Text>法令・規制判定の結果はまだありません。</Text>
+          )}
+        </View>
 
         <View style={styles.section}>
           <Text style={styles.heading}>次のアクション</Text>

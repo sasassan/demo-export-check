@@ -14,6 +14,9 @@ const initialState: CreateCaseSchema = {
   destinationCountry: "",
   customerCompanyName: "",
   productImageUrl: undefined,
+  productSpecs: "",
+  endUse: "",
+  transactionRoute: "",
 };
 
 const checkItems = [
@@ -227,6 +230,46 @@ export function CaseForm({
               onChange={(event) => updateField("customerCompanyName", event.target.value)}
               placeholder="例: Saigon Precision Parts Ltd."
               required
+            />
+          </label>
+        </div>
+
+        <label className="flex flex-col gap-2">
+          <span className="text-sm font-medium text-slate-700">
+            製品仕様（技術仕様・性能値） <span className="text-slate-400">（任意）</span>
+          </span>
+          <textarea
+            className="min-h-20 rounded-xl border-2 border-slate-300 bg-panel px-4 py-3 text-sm text-slate-900 outline-none ring-blue-200 transition placeholder:text-slate-500 focus:border-brand-navy focus:ring-4 focus:ring-blue-100"
+            value={form.productSpecs ?? ""}
+            onChange={(event) => updateField("productSpecs", event.target.value)}
+            placeholder="例: 位置決め精度 ±5μm、最大回転数 6000rpm、制御軸 3軸、材質 ステンレス"
+          />
+          <span className="text-xs leading-5 text-slate-500">
+            精度・出力・回転数・周波数・材質・制御方式など。該非判定の精度を高めます。
+          </span>
+        </label>
+
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className="flex flex-col gap-2">
+            <span className="text-sm font-medium text-slate-700">
+              最終用途 <span className="text-slate-400">（任意）</span>
+            </span>
+            <textarea
+              className="min-h-20 rounded-xl border-2 border-slate-300 bg-panel px-4 py-3 text-sm text-slate-900 outline-none ring-blue-200 transition placeholder:text-slate-500 focus:border-brand-navy focus:ring-4 focus:ring-blue-100"
+              value={form.endUse ?? ""}
+              onChange={(event) => updateField("endUse", event.target.value)}
+              placeholder="例: 半導体製造装置の搬送ユニットに組み込み"
+            />
+          </label>
+          <label className="flex flex-col gap-2">
+            <span className="text-sm font-medium text-slate-700">
+              取引経路 <span className="text-slate-400">（任意）</span>
+            </span>
+            <textarea
+              className="min-h-20 rounded-xl border-2 border-slate-300 bg-panel px-4 py-3 text-sm text-slate-900 outline-none ring-blue-200 transition placeholder:text-slate-500 focus:border-brand-navy focus:ring-4 focus:ring-blue-100"
+              value={form.transactionRoute ?? ""}
+              onChange={(event) => updateField("transactionRoute", event.target.value)}
+              placeholder="例: 直接輸出（商社・第三国経由なし）"
             />
           </label>
         </div>

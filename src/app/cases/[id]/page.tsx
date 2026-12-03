@@ -11,6 +11,7 @@ import { SourceEvidenceList } from "@/components/results/source-evidence-list";
 import { ExecutiveSummary } from "@/components/results/executive-summary";
 import { IntegratedEvaluation } from "@/components/results/integrated-evaluation";
 import { RiskMeter } from "@/components/results/risk-meter";
+import { ComplianceAssessmentPanel } from "@/components/results/compliance-assessment-panel";
 import { AiReviewMeeting } from "@/components/results/ai-review-meeting";
 import { ImprovementSimulation } from "@/components/results/improvement-simulation";
 import { WorstCaseScenarioCard } from "@/components/results/worst-case-scenario";
@@ -130,6 +131,11 @@ export default async function CaseDetailPage({
           {/* ①-2 3つのAIによる統合評価（一致点=確信度高、不一致点=両論併記） */}
           {detail.assessment.integratedEvaluation && (
             <IntegratedEvaluation evaluation={detail.assessment.integratedEvaluation} />
+          )}
+
+          {/* ①-3 法令・規制判定と一般取引リスク評価の分離（Phase 2） */}
+          {detail.assessment.complianceAssessment && (
+            <ComplianceAssessmentPanel assessment={detail.assessment.complianceAssessment} />
           )}
 
           {/* ② リスクスコアカード */}

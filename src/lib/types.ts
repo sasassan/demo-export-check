@@ -1,4 +1,5 @@
 import type { RiskDimension } from "@/lib/constants";
+import type { ComplianceAssessment } from "@/lib/compliance/types";
 
 export type InvestigationStatus =
   | "queued"
@@ -67,6 +68,12 @@ export type CaseRecord = {
   destinationCountry: string;
   customerCompanyName: string;
   productImageUrl?: string;
+  /** 技術仕様・性能値（該非判定支援のための任意入力） */
+  productSpecs?: string;
+  /** 最終用途（キャッチオール規制・用途リスク判定のための任意入力） */
+  endUse?: string;
+  /** 取引経路（直接輸出か商社・第三国経由か） */
+  transactionRoute?: string;
   status: CaseStatus;
   checklist: ChecklistItem[];
   createdAt: string;
@@ -209,6 +216,8 @@ export type AssessmentRecord = {
   disagreementDimensions?: string[];
   crossReview?: CrossReviewSummary;
   integratedEvaluation?: IntegratedEvaluationSummary;
+  /** 法令・規制判定と一般取引リスク評価を分離した判定結果（Phase 2）。 */
+  complianceAssessment?: ComplianceAssessment;
   regulationUpdates?: Array<{
     title: string;
     summary: string;
@@ -266,6 +275,9 @@ export type CreateCaseInput = {
   destinationCountry: string;
   customerCompanyName: string;
   productImageUrl?: string;
+  productSpecs?: string;
+  endUse?: string;
+  transactionRoute?: string;
 };
 
 export type InvestigationFinding = {

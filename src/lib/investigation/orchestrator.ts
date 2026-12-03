@@ -35,6 +35,7 @@ import { getEnabledAiModels } from "@/lib/ai/config";
 import { scoreToGrade } from "@/lib/risk/rules";
 import { RISK_DIMENSIONS, type RiskDimension } from "@/lib/constants";
 import { getRegulationUpdatesForCase } from "@/lib/regulation-updates";
+import { buildComplianceAssessment } from "@/lib/compliance/determination";
 
 const MODEL_LABELS: Record<string, string> = {
   "openai-gpt4o": "GPT-4o",
@@ -635,6 +636,34 @@ export async function runInvestigation(caseId: string, userEmail: string) {
     const summary = buildScoreSummary(dimensions);
     const evidence = collectEvidence(effectiveResults);
 
+    // AI/外部API障害・フォールバックの検出（低リスク判定・正常終了を偽装しない）。
+    const degradedProviders = results.filter((r) => r.providerStatus !== "live");
+    const degraded =
+      usedフォールバック || failedProviders.length > 0 || degradedProviders.length > 0;
+    const degradedReason = usedフォールバック
+      ? "有効なAIプロバイダーが無く、全件フォールバック応答で判定しています。"
+      : degradedProviders.length > 0 || failedProviders.length > 0
+        ? `一部のAIプロバイダーが応答に失敗したため、判定品質が低下しています（${[
+            ...degradedProviders.map((r) => r.providerName),
+            ...failedProviders,
+          ].join("、")}）。`
+        : undefined;
+
+    // 法令・規制判定と一般取引リスク評価を分離した判定結果を構築する。
+    // 法令上の懸念は一般リスクの平均点で相殺せず、独立した警告として保持する。
+    const complianceAssessment = buildComplianceAssessment({
+      productName: detail.case.productName,
+      modelNumber: detail.case.modelNumber,
+      destinationCountry: detail.case.destinationCountry,
+      customerCompanyName: detail.case.customerCompanyName,
+      productSpecs: detail.case.productSpecs,
+      endUse: detail.case.endUse,
+      transactionRoute: detail.case.transactionRoute,
+      dimensions,
+      degraded,
+      degradedReason,
+    });
+
     // 平均リスクスコア
     const avgScore = dimensions.length > 0
       ? Math.round(dimensions.reduce((s, d) => s + d.score, 0) / dimensions.length)
@@ -711,6 +740,7 @@ export async function runInvestigation(caseId: string, userEmail: string) {
       disagreementDimensions,
       crossReview,
       integratedEvaluation,
+      complianceAssessment,
       regulationUpdates: getRegulationUpdatesForCase({
         destinationCountry: detail.case.destinationCountry,
         productName: detail.case.productName,
