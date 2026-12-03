@@ -1,4 +1,5 @@
 import type { CaseRecord } from "@/lib/types";
+import { GRADE_LABEL, GRADE_SCORE_RANGE_LABEL } from "@/lib/risk-score";
 
 export type AiDimensionResult = {
   dimension: string;
@@ -60,9 +61,9 @@ export function buildAnalysisPrompt(caseRecord: CaseRecord): string {
 8. reputation（風評リスク）: ブランド毀損・メディアリスク
 
 ## スコア基準
-- 0〜39点 → グレードA（問題なし）
-- 40〜69点 → グレードB（要確認）
-- 70〜100点 → グレードC（高リスク）
+- ${GRADE_SCORE_RANGE_LABEL.A}点 → グレードA（${GRADE_LABEL.A}）
+- ${GRADE_SCORE_RANGE_LABEL.B}点 → グレードB（${GRADE_LABEL.B}）
+- ${GRADE_SCORE_RANGE_LABEL.C}点 → グレードC（${GRADE_LABEL.C}）
 
 ## 出力形式（JSON のみ。説明文不要）
 {

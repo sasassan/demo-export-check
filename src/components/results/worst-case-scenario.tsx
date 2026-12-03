@@ -1,6 +1,7 @@
 "use client";
 
 import type { WorstCaseScenario } from "@/lib/types";
+import { GRADE_TEXT_CLASS } from "@/lib/risk-score";
 
 type Props = {
   scenarios: WorstCaseScenario[];
@@ -12,11 +13,7 @@ const probColor: Record<string, string> = {
   高: "bg-tint-rose-strong text-rose-400 border-tint-rose-border",
 };
 
-const gradeColor: Record<string, string> = {
-  A: "text-emerald-400",
-  B: "text-amber-400",
-  C: "text-rose-400",
-};
+const gradeColor = GRADE_TEXT_CLASS;
 
 export function WorstCaseScenarioCard({ scenarios }: Props) {
   if (!scenarios || scenarios.length === 0) return null;

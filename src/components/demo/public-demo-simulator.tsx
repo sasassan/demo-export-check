@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 
+import { GRADE_BADGE_CLASS, GRADE_DESCRIPTION } from "@/lib/risk-score";
+
 type ScenarioId = "servo" | "chemical" | "semiconductor" | "machinetool" | "telecom" | "laser";
 
 type Scenario = {
@@ -43,10 +45,10 @@ const scenarios: Scenario[] = [
     cautionBody:
       "類似名称企業の存在と、再輸出先の裏取りが不十分です。法人登記・最終需要先・用途確認書の回収が先です。",
     dimensions: [
-      { label: "制裁", grade: "A", score: 20 },
-      { label: "企業信用", grade: "B", score: 52 },
+      { label: "制裁", grade: "A", score: 15 },
+      { label: "企業信用", grade: "B", score: 55 },
       { label: "国リスク", grade: "B", score: 48 },
-      { label: "用途", grade: "A", score: 24 },
+      { label: "用途", grade: "A", score: 25 },
     ],
     actions: [
       "法人登記番号または会社登録証を入手",
@@ -73,10 +75,10 @@ const scenarios: Scenario[] = [
     cautionBody:
       "サンプル輸出であっても、工程用途・濃度・転売先の確認が必要です。SDSと用途説明の整合を必ず確認してください。",
     dimensions: [
-      { label: "制裁", grade: "A", score: 18 },
+      { label: "制裁", grade: "A", score: 10 },
       { label: "企業信用", grade: "A", score: 32 },
       { label: "国リスク", grade: "B", score: 58 },
-      { label: "用途", grade: "B", score: 54 },
+      { label: "用途", grade: "B", score: 45 },
     ],
     actions: [
       "SDSと用途説明を照合",
@@ -103,10 +105,10 @@ const scenarios: Scenario[] = [
     cautionBody:
       "現時点で重大な赤信号はありませんが、最終仕様・最終需要先・再輸出条件は通常どおり確認してください。",
     dimensions: [
-      { label: "制裁", grade: "A", score: 14 },
-      { label: "企業信用", grade: "A", score: 19 },
-      { label: "国リスク", grade: "A", score: 26 },
-      { label: "用途", grade: "A", score: 22 },
+      { label: "制裁", grade: "A", score: 8 },
+      { label: "企業信用", grade: "A", score: 28 },
+      { label: "国リスク", grade: "A", score: 35 },
+      { label: "用途", grade: "A", score: 30 },
     ],
     actions: [
       "標準の取引先確認フローを実施",
@@ -133,10 +135,10 @@ const scenarios: Scenario[] = [
     cautionBody:
       "5軸制御や高精度仕様はリスト規制の該当候補になりやすいため、型番・仕様をもとに該非判定を行い、最終需要先と用途確認書（EUC）を回収してください。",
     dimensions: [
-      { label: "制裁", grade: "A", score: 20 },
-      { label: "企業信用", grade: "B", score: 53 },
-      { label: "国リスク", grade: "B", score: 48 },
-      { label: "用途", grade: "B", score: 56 },
+      { label: "制裁", grade: "A", score: 12 },
+      { label: "企業信用", grade: "B", score: 52 },
+      { label: "国リスク", grade: "B", score: 46 },
+      { label: "用途", grade: "B", score: 62 },
     ],
     actions: [
       "位置決め精度・同時制御軸数をもとに該非判定を実施",
@@ -163,10 +165,10 @@ const scenarios: Scenario[] = [
     cautionBody:
       "重大な赤信号はありませんが、暗号機能を搭載する場合はECCN等の規制該当性を必ず確認してください。",
     dimensions: [
-      { label: "制裁", grade: "A", score: 12 },
-      { label: "企業信用", grade: "A", score: 20 },
-      { label: "国リスク", grade: "A", score: 25 },
-      { label: "用途", grade: "A", score: 21 },
+      { label: "制裁", grade: "A", score: 6 },
+      { label: "企業信用", grade: "A", score: 25 },
+      { label: "国リスク", grade: "A", score: 33 },
+      { label: "用途", grade: "A", score: 28 },
     ],
     actions: [
       "標準の取引先確認フローを実施",
@@ -193,10 +195,10 @@ const scenarios: Scenario[] = [
     cautionBody:
       "最終需要者が判明せず、用途説明も曖昧です。仕様（出力・波長）による該非判定と、最終用途証明書（EUC）の回収が済むまで出荷判断を保留してください。",
     dimensions: [
-      { label: "制裁", grade: "A", score: 26 },
+      { label: "制裁", grade: "A", score: 18 },
       { label: "企業信用", grade: "C", score: 78 },
-      { label: "国リスク", grade: "B", score: 51 },
-      { label: "用途", grade: "C", score: 83 },
+      { label: "国リスク", grade: "B", score: 65 },
+      { label: "用途", grade: "C", score: 85 },
     ],
     actions: [
       "出力・波長・同時制御軸数をもとに該非判定を実施",
@@ -227,17 +229,9 @@ const scenarios: Scenario[] = [
   },
 ];
 
-const gradeClassMap = {
-  A: "border-tint-emerald-border bg-tint-emerald text-emerald-400",
-  B: "border-tint-amber-border bg-tint-amber text-amber-300",
-  C: "border-tint-rose-border bg-tint-rose text-rose-400",
-} as const;
+const gradeClassMap = GRADE_BADGE_CLASS;
 
-const gradeDescriptionMap = {
-  A: "大きな懸念が少なく、標準確認を中心に進めやすい状態",
-  B: "営業単独で進めず、追加確認や社内レビューを挟みたい状態",
-  C: "重大論点があり、慎重な確認と上長・担当部門の関与が必要な状態",
-} as const;
+const gradeDescriptionMap = GRADE_DESCRIPTION;
 
 const dimensionLogicKeyMap: Record<string, string> = {
   制裁: "sanctions",

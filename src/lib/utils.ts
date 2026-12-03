@@ -1,3 +1,5 @@
+import { GRADE_LABEL } from "@/lib/risk-score";
+
 export function cn(...parts: Array<string | false | null | undefined>) {
   return parts.filter(Boolean).join(" ");
 }
@@ -13,15 +15,7 @@ export function formatDate(value: string) {
 }
 
 export function toTitleGradeLabel(grade: "A" | "B" | "C") {
-  if (grade === "A") {
-    return "低リスク";
-  }
-
-  if (grade === "B") {
-    return "要注意";
-  }
-
-  return "高リスク";
+  return GRADE_LABEL[grade];
 }
 
 export function createId(prefix: string) {

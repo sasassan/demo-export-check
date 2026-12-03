@@ -15,6 +15,7 @@ import { AiReviewMeeting } from "@/components/results/ai-review-meeting";
 import { ImprovementSimulation } from "@/components/results/improvement-simulation";
 import { WorstCaseScenarioCard } from "@/components/results/worst-case-scenario";
 import { RiskHeatmap } from "@/components/results/risk-heatmap";
+import { GRADE_BADGE_CLASS } from "@/lib/risk-score";
 import { Shell } from "@/components/layout/shell";
 import { ShieldIcon, RegulationDocIcon, WarningLightIcon, MagnifierDocumentIcon } from "@/components/icons/trade-icons";
 import { CargoShipLoader, WaveDivider } from "@/components/icons/trade-illustrations";
@@ -243,7 +244,7 @@ export default async function CaseDetailPage({
                     if (d.grade === "B" && worst !== "C") return "B";
                     return worst;
                   }, "A");
-                  const gradeStyle = overallGrade === "C" ? "text-red-400 bg-tint-red border-tint-red-border" : overallGrade === "B" ? "text-amber-400 bg-tint-amber border-tint-amber-border" : "text-emerald-400 bg-tint-emerald border-tint-emerald-border";
+                  const gradeStyle = GRADE_BADGE_CLASS[overallGrade];
 
                   return (
                     <div key={modelResult.model} className="rounded-2xl border border-slate-200 bg-panel p-5">
@@ -287,7 +288,7 @@ export default async function CaseDetailPage({
 
                       <div className="space-y-1.5">
                         {modelResult.dimensions.map((dim) => {
-                          const dimGradeColor = dim.grade === "C" ? "bg-tint-red text-red-400" : dim.grade === "B" ? "bg-tint-amber-strong text-amber-400" : "bg-tint-emerald-strong text-emerald-400";
+                          const dimGradeColor = GRADE_BADGE_CLASS[dim.grade];
                           return (
                             <div key={dim.dimension} className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2">
                               <div className="flex items-center justify-between gap-2">
@@ -344,11 +345,7 @@ export default async function CaseDetailPage({
                     </div>
                     <span
                       className={`rounded-full border px-3 py-1 text-sm font-bold ${
-                        detail.assessment.crossReview.overallConsensusGrade === "C"
-                          ? "text-red-400 bg-tint-red border-tint-red-border"
-                          : detail.assessment.crossReview.overallConsensusGrade === "B"
-                            ? "text-amber-400 bg-tint-amber border-tint-amber-border"
-                            : "text-emerald-400 bg-tint-emerald border-tint-emerald-border"
+                        GRADE_BADGE_CLASS[detail.assessment.crossReview.overallConsensusGrade]
                       }`}
                     >
                       {detail.assessment.crossReview.overallConsensusGrade}

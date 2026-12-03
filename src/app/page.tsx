@@ -422,8 +422,8 @@ export default function Home() {
                     <div className="mt-4 grid grid-cols-4 gap-2">
                       {[
                         { label: "制裁", grade: "A", bg: "bg-tint-emerald", border: "border-tint-emerald-border", text: "text-emerald-400" },
-                        { label: "企業信用", grade: "B", bg: "bg-tint-amber", border: "border-tint-amber-border", text: "text-amber-300" },
-                        { label: "国リスク", grade: "B", bg: "bg-tint-amber", border: "border-tint-amber-border", text: "text-amber-300" },
+                        { label: "企業信用", grade: "B", bg: "bg-tint-amber", border: "border-tint-amber-border", text: "text-amber-400" },
+                        { label: "国リスク", grade: "B", bg: "bg-tint-amber", border: "border-tint-amber-border", text: "text-amber-400" },
                         { label: "用途", grade: "A", bg: "bg-tint-emerald", border: "border-tint-emerald-border", text: "text-emerald-400" },
                       ].map((item) => (
                         <div key={item.label} className={`rounded-lg border p-2 text-center ${item.bg} ${item.border}`}>
@@ -602,10 +602,10 @@ export default function Home() {
                 </div>
                 <div className="grid grid-cols-4 gap-2 text-center">
                   {[
-                    { label: "制裁リスト", score: "95", grade: "A", bg: "bg-tint-emerald", border: "border-tint-emerald-border", text: "text-emerald-400" },
-                    { label: "企業信用", score: "72", grade: "B", bg: "bg-tint-amber", border: "border-tint-amber-border", text: "text-amber-300" },
-                    { label: "国リスク", score: "68", grade: "B", bg: "bg-tint-amber", border: "border-tint-amber-border", text: "text-amber-300" },
-                    { label: "用途", score: "88", grade: "A", bg: "bg-tint-emerald", border: "border-tint-emerald-border", text: "text-emerald-400" },
+                    { label: "制裁リスト", score: "15", grade: "A", bg: "bg-tint-emerald", border: "border-tint-emerald-border", text: "text-emerald-400" },
+                    { label: "企業信用", score: "55", grade: "B", bg: "bg-tint-amber", border: "border-tint-amber-border", text: "text-amber-400" },
+                    { label: "国リスク", score: "48", grade: "B", bg: "bg-tint-amber", border: "border-tint-amber-border", text: "text-amber-400" },
+                    { label: "用途", score: "25", grade: "A", bg: "bg-tint-emerald", border: "border-tint-emerald-border", text: "text-emerald-400" },
                   ].map((item) => (
                     <div key={item.label} className={`rounded-lg border p-2 ${item.bg} ${item.border}`}>
                       <p className="text-[10px] text-slate-600">{item.label}</p>

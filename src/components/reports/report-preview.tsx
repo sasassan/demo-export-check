@@ -1,19 +1,11 @@
 import Link from "next/link";
 
 import type { CaseDetail } from "@/lib/types";
-import type { Grade } from "@/lib/types";
+import { GRADE_BADGE_CLASS, GRADE_LABEL } from "@/lib/risk-score";
 
-const gradeLabel: Record<Grade, string> = {
-  A: "問題なし",
-  B: "要確認",
-  C: "高リスク",
-};
+const gradeLabel = GRADE_LABEL;
 
-const gradeBadge: Record<Grade, string> = {
-  A: "bg-tint-emerald text-emerald-400 border-tint-emerald-border",
-  B: "bg-tint-amber text-amber-400 border-tint-amber-border",
-  C: "bg-tint-rose text-rose-400 border-tint-rose-border",
-};
+const gradeBadge = GRADE_BADGE_CLASS;
 
 export function ReportPreview({ detail }: { detail: CaseDetail }) {
   if (!detail.assessment) {

@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { APP_NAME } from "@/lib/constants";
 import { buildSeo } from "@/lib/seo";
+import { GRADE_DESCRIPTION, GRADE_SCORE_RANGE_LABEL } from "@/lib/risk-score";
 
 export const dynamic = "force-static";
 
@@ -16,19 +17,19 @@ export const metadata = buildSeo({
 
 const thresholdRows = [
   {
-    score: "0–39",
+    score: GRADE_SCORE_RANGE_LABEL.A,
     grade: "A",
-    meaning: "低リスク帯。公開情報上では大きな懸念が少なく、標準確認を中心に進める想定です。",
+    meaning: GRADE_DESCRIPTION.A,
   },
   {
-    score: "40–69",
+    score: GRADE_SCORE_RANGE_LABEL.B,
     grade: "B",
-    meaning: "追加確認が必要な中間帯。営業判断だけで進めず、資料回収や社内レビューを推奨します。",
+    meaning: GRADE_DESCRIPTION.B,
   },
   {
-    score: "70–100",
+    score: GRADE_SCORE_RANGE_LABEL.C,
     grade: "C",
-    meaning: "高リスク帯。制裁・用途・相手先・国リスクなどの重大論点があり、慎重な確認が必要です。",
+    meaning: GRADE_DESCRIPTION.C,
   },
 ];
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { RouteMapDecoration } from "@/components/icons/trade-illustrations";
+import { GRADE_BADGE_CLASS } from "@/lib/risk-score";
 import type { ReviewMeetingEntry, AssessmentRecord } from "@/lib/types";
 
 type Props = {
@@ -24,11 +25,7 @@ const modelColor: Record<string, string> = {
   mock: "bg-slate-300",
 };
 
-const gradeColor: Record<string, string> = {
-  A: "text-emerald-400 bg-tint-emerald border-tint-emerald-border",
-  B: "text-amber-400 bg-tint-amber border-tint-amber-border",
-  C: "text-rose-400 bg-tint-rose border-tint-rose-border",
-};
+const gradeColor = GRADE_BADGE_CLASS;
 
 export function AiReviewMeeting({
   reviewMeeting,

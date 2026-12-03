@@ -1,25 +1,7 @@
-import type { Grade } from "@/lib/types";
-
-export function scoreToGrade(score: number): Grade {
-  if (score >= 70) {
-    return "C";
-  }
-
-  if (score >= 40) {
-    return "B";
-  }
-
-  return "A";
-}
-
-export function maxGrade(grades: Grade[]): Grade {
-  if (grades.includes("C")) {
-    return "C";
-  }
-
-  if (grades.includes("B")) {
-    return "B";
-  }
-
-  return "A";
-}
+/**
+ * 後方互換用の再エクスポート。
+ * リスクスコアの正となる定義は @/lib/risk-score に集約されている。
+ * 新規コードは @/lib/risk-score を直接参照すること。
+ */
+export { scoreToGrade, maxGrade } from "@/lib/risk-score";
+export type { Grade } from "@/lib/types";

@@ -2,19 +2,12 @@
 
 import { DocumentInvoiceIcon } from "@/components/icons/trade-icons";
 import { computeSafetyScore } from "@/lib/risk/scoring";
+import { GRADE_BADGE_CLASS, GRADE_LABEL } from "@/lib/risk-score";
 import type { CaseRecord, AssessmentRecord } from "@/lib/types";
 
-const gradeColor: Record<string, string> = {
-  A: "bg-tint-emerald-strong text-emerald-400 border-tint-emerald-border",
-  B: "bg-tint-amber-strong text-amber-300 border-tint-amber-border",
-  C: "bg-tint-rose-strong text-rose-400 border-tint-rose-border",
-};
+const gradeColor = GRADE_BADGE_CLASS;
 
-const gradeLabel: Record<string, string> = {
-  A: "問題なし",
-  B: "要確認",
-  C: "高リスク",
-};
+const gradeLabel = GRADE_LABEL;
 
 type Props = {
   caseRecord: CaseRecord;

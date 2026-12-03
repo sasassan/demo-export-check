@@ -1,17 +1,9 @@
 import type { DimensionScore } from "@/lib/types";
-import type { Grade } from "@/lib/types";
+import { GRADE_BADGE_CLASS, GRADE_BAR_CLASS } from "@/lib/risk-score";
 
-const gradeBadge: Record<Grade, string> = {
-  A: "bg-tint-emerald text-emerald-400 border-tint-emerald-border",
-  B: "bg-tint-amber text-amber-400 border-tint-amber-border",
-  C: "bg-tint-rose text-rose-400 border-tint-rose-border",
-};
+const gradeBadge = GRADE_BADGE_CLASS;
 
-const gradeBar: Record<Grade, string> = {
-  A: "bg-emerald-400",
-  B: "bg-amber-400",
-  C: "bg-rose-400",
-};
+const gradeBar = GRADE_BAR_CLASS;
 
 export function RiskDimensionTable({ items }: { items: DimensionScore[] }) {
   return (

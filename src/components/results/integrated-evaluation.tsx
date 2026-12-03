@@ -1,16 +1,13 @@
 "use client";
 
 import type { IntegratedEvaluationSummary } from "@/lib/types";
+import { GRADE_BADGE_CLASS } from "@/lib/risk-score";
 
 type Props = {
   evaluation: IntegratedEvaluationSummary;
 };
 
-const gradeColor: Record<string, string> = {
-  A: "text-emerald-400 bg-tint-emerald border-tint-emerald-border",
-  B: "text-amber-400 bg-tint-amber border-tint-amber-border",
-  C: "text-red-400 bg-tint-red border-tint-red-border",
-};
+const gradeColor = GRADE_BADGE_CLASS;
 
 const modelBadge: Record<string, string> = {
   "gpt-4o": "border-tint-emerald-border bg-tint-emerald text-emerald-400",

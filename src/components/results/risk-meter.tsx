@@ -2,23 +2,22 @@
 
 import type { DimensionScore, ScoreSummary } from "@/lib/types";
 import type { RiskDimension } from "@/lib/constants";
+import {
+  GRADE_BAR_CLASS,
+  GRADE_BADGE_CLASS,
+  GRADE_LABEL,
+  GRADE_ORDER,
+  GRADE_SCORE_RANGE_LABEL,
+} from "@/lib/risk-score";
 
 type Props = {
   dimensions: DimensionScore[];
   summary: ScoreSummary;
 };
 
-const gradeBarColor: Record<string, string> = {
-  A: "bg-emerald-400",
-  B: "bg-amber-400",
-  C: "bg-rose-400",
-};
+const gradeBarColor = GRADE_BAR_CLASS;
 
-const gradeBg: Record<string, string> = {
-  A: "text-emerald-400 bg-tint-emerald",
-  B: "text-amber-400 bg-tint-amber",
-  C: "text-rose-400 bg-tint-rose",
-};
+const gradeBg = GRADE_BADGE_CLASS;
 
 const CATEGORIES: { label: string; dimensions: RiskDimension[] }[] = [
   {
@@ -54,8 +53,7 @@ export function RiskMeter({ dimensions }: Props) {
             catDims.reduce((s, d) => s + d.score, 0) / catDims.length;
           const maxGrade = catDims.reduce(
             (worst, d) => {
-              const order = { A: 0, B: 1, C: 2 };
-              return order[d.grade] > order[worst] ? d.grade : worst;
+              return GRADE_ORDER[d.grade] > GRADE_ORDER[worst] ? d.grade : worst;
             },
             "A" as "A" | "B" | "C",
           );
@@ -104,15 +102,15 @@ export function RiskMeter({ dimensions }: Props) {
       <div className="mt-4 pt-4 border-t border-slate-100 flex gap-4 text-xs text-slate-500">
         <span className="flex items-center gap-1">
           <span className="w-3 h-3 rounded-full bg-emerald-400 inline-block" />
-          A（0〜39: 問題なし）
+          A（{GRADE_SCORE_RANGE_LABEL.A}: {GRADE_LABEL.A}）
         </span>
         <span className="flex items-center gap-1">
           <span className="w-3 h-3 rounded-full bg-amber-400 inline-block" />
-          B（40〜69: 要確認）
+          B（{GRADE_SCORE_RANGE_LABEL.B}: {GRADE_LABEL.B}）
         </span>
         <span className="flex items-center gap-1">
           <span className="w-3 h-3 rounded-full bg-rose-400 inline-block" />
-          C（70〜: 高リスク）
+          C（{GRADE_SCORE_RANGE_LABEL.C}: {GRADE_LABEL.C}）
         </span>
       </div>
     </div>

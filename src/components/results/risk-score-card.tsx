@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { Grade } from "@/lib/types";
+import { GRADE_LABEL, GRADE_BADGE_CLASS, GRADE_TEXT_CLASS } from "@/lib/risk-score";
 
 const gradeConfig: Record<
   Grade,
@@ -8,9 +9,9 @@ const gradeConfig: Record<
   A: {
     bg: "bg-tint-emerald",
     border: "border-tint-emerald-border",
-    text: "text-emerald-400",
-    badge: "bg-tint-emerald text-emerald-400 border-tint-emerald-border",
-    label: "問題なし",
+    text: GRADE_TEXT_CLASS.A,
+    badge: GRADE_BADGE_CLASS.A,
+    label: GRADE_LABEL.A,
     ring: "hover:ring-emerald-100",
     icon: (
       <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5">
@@ -21,9 +22,9 @@ const gradeConfig: Record<
   B: {
     bg: "bg-tint-amber",
     border: "border-tint-amber-border",
-    text: "text-amber-400",
-    badge: "bg-tint-amber text-amber-400 border-tint-amber-border",
-    label: "要確認",
+    text: GRADE_TEXT_CLASS.B,
+    badge: GRADE_BADGE_CLASS.B,
+    label: GRADE_LABEL.B,
     ring: "hover:ring-amber-100",
     icon: (
       <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5">
@@ -34,9 +35,9 @@ const gradeConfig: Record<
   C: {
     bg: "bg-tint-rose",
     border: "border-tint-rose-border",
-    text: "text-rose-400",
-    badge: "bg-tint-rose text-rose-400 border-tint-rose-border",
-    label: "高リスク",
+    text: GRADE_TEXT_CLASS.C,
+    badge: GRADE_BADGE_CLASS.C,
+    label: GRADE_LABEL.C,
     ring: "hover:ring-rose-100",
     icon: (
       <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5">
