@@ -637,14 +637,16 @@ export async function runInvestigation(caseId: string, userEmail: string) {
     const evidence = collectEvidence(effectiveResults);
 
     // AI/外部API障害・フォールバックの検出（低リスク判定・正常終了を偽装しない）。
-    const degradedProviders = results.filter((r) => r.providerStatus !== "live");
+    // - fallback-error は実際の応答失敗、fallback-no-key/disabled はキー未設定によるスキップ。
+    // - 1件以上のlive応答があり、残りがスキップのみの場合は通常動作として扱う（degradedにしない）。
+    const errorProviders = results.filter((r) => r.providerStatus === "fallback-error");
     const degraded =
-      usedフォールバック || failedProviders.length > 0 || degradedProviders.length > 0;
+      usedフォールバック || failedProviders.length > 0 || errorProviders.length > 0;
     const degradedReason = usedフォールバック
       ? "有効なAIプロバイダーが無く、全件フォールバック応答で判定しています。"
-      : degradedProviders.length > 0 || failedProviders.length > 0
+      : errorProviders.length > 0 || failedProviders.length > 0
         ? `一部のAIプロバイダーが応答に失敗したため、判定品質が低下しています（${[
-            ...degradedProviders.map((r) => r.providerName),
+            ...errorProviders.map((r) => r.providerName),
             ...failedProviders,
           ].join("、")}）。`
         : undefined;
