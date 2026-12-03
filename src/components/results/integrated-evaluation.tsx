@@ -60,6 +60,9 @@ export function IntegratedEvaluation({ evaluation }: Props) {
           >
             統合判定: {evaluation.overallConsensusGrade}
           </span>
+          <p className="text-[11px] leading-4 text-slate-500">
+            AIの参考情報であり、法令判定は多数決ではなく機械的照合で行います。
+          </p>
         </div>
       </div>
 

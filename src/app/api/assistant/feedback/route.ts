@@ -33,6 +33,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "入力内容を確認してください" }, { status: 400 });
   }
 
+  if (feedbackComment !== undefined && feedbackComment.length > 2000) {
+    return NextResponse.json({ error: "コメントが長すぎます" }, { status: 400 });
+  }
+
   const updated = await updateConsultationFeedback(
     consultationId,
     userEmail,

@@ -27,6 +27,14 @@ export default async function AiRoomPage({
       title="AI相談室"
       description="輸出に関する疑問、規制資料の読み方、条文の意味、社内規程の整理、相手先確認、初心者向けの言い換え、資料の要点整理を、GPT-4o・Gemini・Claudeの3つのAIから選んで相談できます。"
     >
+      <section className="mb-6 rounded-xl border border-tint-amber-border bg-tint-amber px-4 py-3">
+        <p className="text-xs font-semibold text-amber-300">外部AIへの送信データについて</p>
+        <p className="mt-1 text-sm leading-6 text-amber-400">
+          AI相談・AI診断では、入力いただいた内容が外部AI（OpenAI・Anthropic・Google）へ送信されます。
+          機密情報・個人情報は入力しないでください。案件診断では商品名・型番・輸出先国・顧客企業名の
+          最小限の項目のみを送信し、仕様・用途・取引経路は送信しません。
+        </p>
+      </section>
       <section className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
         <div className="space-y-6">
           <AiRoomPanel initialMode={initialMode} initialMessage={initialMessage} />

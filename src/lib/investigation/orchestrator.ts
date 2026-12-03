@@ -36,6 +36,7 @@ import { scoreToGrade } from "@/lib/risk/rules";
 import { RISK_DIMENSIONS, type RiskDimension } from "@/lib/constants";
 import { getRegulationUpdatesForCase } from "@/lib/regulation-updates";
 import { buildComplianceAssessment } from "@/lib/compliance/determination";
+import { applyEvidenceVerification } from "@/lib/compliance/evidence-verification";
 
 const MODEL_LABELS: Record<string, string> = {
   "openai-gpt4o": "GPT-4o",
@@ -634,7 +635,9 @@ export async function runInvestigation(caseId: string, userEmail: string) {
     const findings: InvestigationFinding[] = aggregateFindings(effectiveResults);
     const dimensions = buildDimensionScores(findings);
     const summary = buildScoreSummary(dimensions);
-    const evidence = collectEvidence(effectiveResults);
+    // 根拠資料の照合: AIが提示した参照URLの実在性を公式ドメイン照合で機械的に検証し、
+    // 架空URL・未確認ドメインを確定情報として表示しない（§8）。
+    const evidence = applyEvidenceVerification(collectEvidence(effectiveResults));
 
     // AI/外部API障害・フォールバックの検出（低リスク判定・正常終了を偽装しない）。
     // - fallback-error は実際の応答失敗、fallback-no-key/disabled はキー未設定によるスキップ。

@@ -38,19 +38,24 @@ export function SourceEvidenceList({ items }: { items: EvidenceItem[] }) {
             </div>
           </div>
           <p className="mt-2 text-sm leading-6 text-slate-600">{item.summary}</p>
-          {item.url ? (
+          {item.verification === "official" && item.url ? (
             <a
               href={item.url}
               target="_blank"
               rel="noreferrer"
               className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-brand-navy hover:underline"
             >
-              参照元を開く
+              参照元を開く（公式情報）
               <svg viewBox="0 0 16 16" fill="currentColor" className="h-3 w-3">
                 <path fillRule="evenodd" d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72ZM3.5 6.75c-.69 0-1.25.56-1.25 1.25v4.5c0 .69.56 1.25 1.25 1.25h4.5c.69 0 1.25-.56 1.25-1.25v-1.5a.75.75 0 0 0-1.5 0v1.5h-4.5V8h1.5a.75.75 0 0 0 0-1.5h-1.5Z" clipRule="evenodd" />
               </svg>
             </a>
-          ) : null}
+          ) : (
+            <p className="mt-3 text-xs leading-5 text-amber-600">
+              {item.verificationReason ??
+                "根拠URLはAI生成の未検証情報のため、確定情報としては表示していません。"}
+            </p>
+          )}
         </article>
       ))}
     </div>

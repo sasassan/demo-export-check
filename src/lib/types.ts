@@ -31,6 +31,10 @@ export type EvidenceItem = {
   riskLevel: "low" | "medium" | "high";
   capturedAt: string;
   aiModel?: AiModel;
+  /** 参照URLの実在性の機械的照合結果（§8 根拠資料の照合）。 */
+  verification?: "official" | "unverified";
+  /** 検証結果の補足説明（UI表示・監査用）。 */
+  verificationReason?: string;
 };
 
 export type DimensionScore = {
